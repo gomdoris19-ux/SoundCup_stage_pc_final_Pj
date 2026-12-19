@@ -101,18 +101,18 @@ Arduino IDE 2에서 `esp32 by Espressif Systems` 3.3.13 또는 4.0.0과 `Adafrui
 자동 편곡을 쓰려면 인터넷 연결과 [SunoAPI.org API 키](https://sunoapi.org/api-key), 크레딧이 필요합니다. **리허설에서도 자동 생성을 켜면 크레딧이 사용됩니다.**
 
 - **Suno 설정**에서 키를 입력하고 외부 전송에 동의한 후 **키 확인 후 자동 생성 켜기**를 누릅니다. 합주가 끝난 뒤 키를 넣었다면 **이번 합주로 생성**을 누릅니다.
-- 기본 콜백은 Cloudflare Quick Tunnel을 사용합니다. Windows용 `01_PC/cloudflared.exe`가 포함되어 있습니다. 다른 운영체제에서는 `cloudflared`를 PATH에 설치하거나 **고급 설정**에 직접 관리하는 공개 HTTPS 주소를 등록합니다. [콜백 예제](참고/callback-worker.js)는 `POST /soundcup`에 200으로 응답합니다. 전시 서버의 8000번 포트는 외부에 공개하지 마세요.
+- 기본 콜백은 Cloudflare Quick Tunnel을 사용합니다. 용량 때문에 `cloudflared.exe`는 저장소에 포함하지 않았습니다. Windows에서는 [cloudflared 다운로드 페이지](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/)에서 받은 `cloudflared-windows-amd64.exe`를 `01_PC` 폴더에 넣으면 자동으로 사용합니다(이름을 `cloudflared.exe`로 바꿔도 됩니다). 리허설의 기본 합주에는 필요하지 않습니다. 다른 운영체제에서는 `cloudflared`를 PATH에 설치하거나 **고급 설정**에 직접 관리하는 공개 HTTPS 주소를 등록합니다. [콜백 예제](참고/callback-worker.js)는 `POST /soundcup`에 200으로 응답합니다. 전시 서버의 8000번 포트는 외부에 공개하지 마세요.
 - PC는 메인컵에 담긴 악기만 8마디로 합주하고, 32초 이상이 되도록 반복한 WAV와 장르·BPM·악기 정보를 전송합니다. 서브컵에서 받은 원음은 외부 서비스에 전송하지 않습니다.
 - 생성곡은 앞부분 최대 20초를 사용합니다. 초기화나 서버 종료 전에 **완성곡 듣기 → 완성곡 저장 · WAV**에서 48 kHz 스테레오 파일을 저장합니다.
 - 접수 후 조회가 끊기면 **기존 작업 다시 조회**를 먼저 사용합니다. 새로 생성하면 크레딧이 다시 차감될 수 있습니다. API 키는 **처음으로**를 눌러도 서버 메모리에 남습니다. 운영이 끝나면 **키 지우기**를 누르거나 서버를 종료합니다.
 
 ## 개발 및 점검
 
-`01_PC`에서 `npm test`를 실행하면 실물 장비와 API 키 없이 BLE 세션, 음원 전송, 모의 Suno 연동, 12개 장르의 합주와 초기화를 검사합니다. 리허설 시나리오만 실행할 때는 `npm run test:stage`를 사용합니다.
+먼저 세 스케치 폴더의 `CupKey.h.example`을 각각 `CupKey.h`로 복사합니다(키 파일이 없으면 BLE 암호 연결 검사가 파일을 찾지 못해 멈춥니다). 그다음 `01_PC`에서 `npm test`를 실행하면 실물 장비와 API 키 없이 BLE 세션, 음원 전송, 모의 Suno 연동, 12개 장르의 합주와 초기화를 검사합니다. 리허설 시나리오만 실행할 때는 `npm run test:stage`를 사용합니다.
 
 - [PC 서버](01_PC/tools/stage.mjs)에서 회차와 음원을 관리하고 [BLE 브리지](01_PC/src/ble/bridge.js)에서 각 컵의 상태를 동기화합니다.
 - [음원 변환](01_PC/tools/music.mjs)은 [MIDI 분석·합성 모듈](01_PC/src/water/midi.js)을 사용합니다. 장르별 악기와 조성은 [genres.js](01_PC/src/water/genres.js)에 정의합니다.
-- **Android 앱 3.1**의 APK와 `04_Android_Source`는 Wi-Fi 방식의 구버전입니다. BLE 3.4.1과 호환되지 않습니다. 앱은 Android 8.0 이상에서 동작하며 앱 ID는 `kr.soundcup.stage`입니다.
+- `04_Android_Source`는 **Android 앱 3.1**의 소스이며 Wi-Fi 방식의 구버전입니다. BLE 3.4.1과 호환되지 않습니다. 빌드 결과물인 APK는 저장소에 포함하지 않았으며, 아래 방법으로 직접 빌드할 수 있습니다. 앱은 Android 8.0 이상에서 동작하며 앱 ID는 `kr.soundcup.stage`입니다.
 
 Android 앱을 별도로 빌드하려면 JDK 17, Android SDK 35, Gradle 8.9가 필요합니다. `04_Android_Source`에서 `gradle :app:assembleDebug :app:testDebugUnitTest`로 빌드와 테스트를 실행합니다.
 
