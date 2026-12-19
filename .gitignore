@@ -1,0 +1,23 @@
+# 컵별 연결 키 (비밀) - 각 스케치 폴더의 CupKey.h.example을 복사해 사용
+**/CupKey.h
+
+# 빌드 결과물, 외부 바이너리
+*.apk
+*.aab
+01_PC/cloudflared.exe
+
+# 실행 중 생기는 상태 파일
+01_PC/.stage-*.json
+01_PC/.stage-*.tmp
+
+# 캐시, IDE, 빌드 폴더
+node_modules/
+.gradle/
+build/
+local.properties
+*.jks
+*.keystore
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

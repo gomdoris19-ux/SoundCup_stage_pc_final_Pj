@@ -1,0 +1,33 @@
+.links #connection{border-radius:30px;display:inline-flex;gap:.55em;align-items:center;background:var(--ink);color:var(--wall);border-color:var(--ink);white-space:nowrap}
+.links #connection:before{content:"";display:inline-block;background:#ffb338;width:.73em;height:.73em;border-radius:50%;outline:1px solid currentColor}
+.links #connection.online:before{background:#12cc8a}
+.links #connection:disabled{cursor:default}
+.links #connection:hover,.links #connection:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#blePanel{border:0;margin:auto;padding:0;max-height:94vh;max-width:94vw;width:530px;background:#eff5f1;color:#133432;border-radius:23px;font:15px/1.55 'Malgun Gothic',system-ui,sans-serif;letter-spacing:-.01em;text-align:left;overflow:auto}
+#blePanel::backdrop{background:#061c2091}
+#blePanel article{padding:23px 26px 30px}
+#blePanel article>div{display:flex;gap:14px;align-items:center}
+#blePanel .bleHead{justify-content:space-between;font-size:12px;letter-spacing:.10em;color:#21645c}
+#blePanel button{background:#006e61;color:white;padding:9px 18px;border-radius:11px;border:0;cursor:pointer;font-weight:700;flex:none;font-size:14px}
+#blePanel button:disabled{opacity:.52;cursor:default}
+#blePanel button:hover{background:#123735}
+#blePanel button:focus-visible{outline:3px solid #d89439;outline-offset:3px}
+#blePanel #bleClose{color:#204e48;font-size:25px;padding:0 7px;line-height:1.1;background:transparent}
+#blePanel h2{font-size:25px;letter-spacing:-.045em;line-height:1.4;margin:16px 0 8px;font-weight:800}
+#blePanel p{font-size:14px;color:#415d5a;line-height:1.65;margin:6px 0 20px}
+#blePanel article>div[id]{padding:15px 17px;background:white;margin:10px 0;border-radius:16px;box-shadow:0 1px 4px #1334320d}
+#blePanel article>div[id] i{flex:none;width:16px;height:21px;border:2px solid #173c38;border-top:0;border-radius:0 0 5px 5px;background:linear-gradient(transparent 22%,var(--cup) 22%);transform:perspective(70px) rotateX(-22deg)}
+#ble0{--cup:#ffd13d}#ble1{--cup:#ff5649}#ble2{--cup:#387cff}
+#blePanel section{flex:1}
+#blePanel span{color:#5a726f;font-size:13px;display:inline-block;margin-left:6px}
+#blePanel output{display:block;color:#955216;font-size:13px;overflow-wrap:anywhere}
+#blePanel output.ok{color:#007165;font-weight:700}
+#blePanel #bleMessage{margin:14px 0;padding:12px 16px;border-radius:12px;background:#dceddf;color:#23584f}
+#blePanel details{font-size:13px;color:#4b6462;margin-top:8px}
+#blePanel summary{cursor:pointer;font-weight:700}
+.bottom #detail{max-width:54%;overflow-wrap:anywhere}
+
+#bleHelp ol{margin:10px 0 0;padding:0 0 0 20px;line-height:1.65}
+#bleHelp li+li{margin-top:7px}
+#blePanel output{line-height:1.45;margin-top:3px}
+#blePanel p strong{color:#194f48}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사운드컵 · Suno 연주곡</title>
+<link href="/suno/panel.css" rel="stylesheet">
+<script src="/suno/panel.js" defer></script>
+</head>
+<body>
+<main>
+  <header><div class="mark" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  <strong>SOUND CUP</strong><span> / </span><span>FINALE</span>
+  <button id="close" aria-label="접기" hidden>×</button></header>
+  <section class="song">
+   <div class="kicker"><span id="link">메인컵 · 확인 중</span><span id="time"></span></div>
+   <h1 id="headline">연주곡 설정</h1>
+   <p id="message" role="status"></p>
+   <div id="meter" hidden><i></i></div>
+   <div id="player" hidden>
+    <audio id="audio" controls preload="none"></audio>
+    <a id="save" download>완성곡 저장 · WAV ↓</a>
+   </div>
+   <div class="actions"><button id="start" hidden>이번 합주로 생성</button>
+    <button id="resume" hidden>기존 작업 다시 조회</button>
+    <button id="local" class="soft" hidden>이번에는 기존 합주 사용</button></div>
+   <div id="task" hidden></div>
+  </section>
+  <article>
+   <div class="pair"><h2>Suno 연주곡</h2><span id="badge">설정 전</span></div>
+   <p>마지막 흔들기에서 메인컵에 담긴 악기 합주를 보내 가사와 보컬 없는 연주곡을 요청합니다.</p>
+   <details id="settings" open>
+    <summary>API 키 설정</summary>
+    <label for="key">SunoAPI.org API 키 <a href="https://sunoapi.org/api-key" target="_blank" rel="noopener noreferrer">키 발급 ↗</a></label>
+    <input type="password" id="key" placeholder="여기에 키를 붙여 넣으세요" autocomplete="off" spellcheck="false" maxlength="530">
+    <p class="small">기본 방식은 <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/" target="_blank" rel="noopener noreferrer">cloudflared</a>가 필요합니다. Windows용 실행 파일(.exe)을 01_PC 폴더에 넣으세요. 직접 관리하는 콜백이 있다면 아래에 입력하세요.</p>
+    <details class="advanced"><summary>고급 설정</summary>
+     <label for="callback">내 HTTPS 콜백 주소 (선택)</label>
+     <input id="callback" type="url" placeholder="비워 두면 임시 콜백 사용" autocomplete="off">
+     <p>SunoAPI.org가 결과를 보낼 공개 주소입니다. 비워 두면 Cloudflare로 임시 수신 주소를 만듭니다. PC 설정과 API 키는 공개되지 않습니다.</p>
+    </details>
+    <p class="small">제3자 서비스 SunoAPI.org의 키를 사용합니다. 키는 PC 실행 창을 종료하거나 지울 때까지 메모리에만 둡니다.</p>
+    <label class="consent"><input type="checkbox" id="consent"><span>콜백 연결과 외부 전송에 동의합니다. 직접 주소를 넣지 않으면 Cloudflare 임시 주소로 결과가 전달됩니다. 섞을 때마다 합주를 전송하고 크레딧을 사용합니다.</span></label>
+    <button id="activate">키 확인 후 자동 생성 켜기</button>
+   </details>
+   <div class="pair" id="usage" hidden><span id="credit"></span><button id="forget" class="linkbtn">키 지우기</button></div>
+   <p id="note" role="alert"></p>
+  </article>
+  <footer>PC의 인터넷과 컵 연결을 함께 유지하고 화면을 열어 두세요. Suno 완성곡은 PC·메인컵·저장 파일 모두 최대 20초입니다.</footer>
+</main>
+</body></html>

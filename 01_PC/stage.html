@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소리를 담는 잔 · Suno 연주곡</title>
+<link rel="stylesheet" href="src/water/water.css">
+<link rel="stylesheet" href="src/water/stage.css">
+<link rel="stylesheet" href="src/ble/radio.css">
+</head>
+<body class="kiosk" data-screen="genre">
+<header class="top">
+  <button class="back" id="back" hidden>← 장르 고르기</button>
+  <p class="brand">소리를 담는 잔</p>
+  <button type="button" id="openSuno" aria-haspopup="dialog"><i></i><span id="sunoLabel">Suno 설정</span></button>
+  <ol class="flow"><li class="now"><span>1</span>장르</li><li><span>2</span>악기</li><li><span>3</span>흔들고 옮기기</li></ol>
+  <div class="links"><button type="button" id="connection" aria-haspopup="dialog">Bluetooth 연결</button>
+    <button id="demoLink" hidden>연결 끊기</button><button id="home">처음으로</button></div>
+</header>
+<section class="screen" id="s-genre"></section>
+<section class="screen" id="s-pick" hidden></section>
+<section class="screen" id="s-play" hidden>
+  <div class="ask"><h1 id="title" class="title"></h1><p id="hint" class="lede"></p></div>
+  <div id="stage-grid">
+    <article id="left"></article>
+    <article id="center">
+      <b id="counter"></b>
+      <div id="jar"><div id="layers"></div><div id="shine"></div></div>
+      <h2>메인컵</h2><div id="beats"></div>
+    </article>
+    <article id="right"></article>
+  </div>
+  <div class="bottom">
+    <p id="detail" role="status"></p>
+    <div id="actions"><button id="sound" class="cta ghost">PC 소리 켜짐</button>
+    <button id="replay" class="cta" hidden>다시 듣기</button>
+    <button id="again" class="cta ghost">처음으로</button></div>
+  </div>
+  <div id="simulation" hidden>
+    <div><strong>서브컵 1</strong><button data-step="record1">녹음</button><button data-step="listen1">툭 치기</button><button data-step="convert1">흔들기</button><button data-step="pour1" title="버튼을 꾹 누른 채 기울이기">옮기기</button><button data-step="clear1" title="버튼 없이 기울이기">비우기</button></div>
+    <div><strong>서브컵 2</strong><button data-step="record2">녹음</button><button data-step="listen2">툭 치기</button><button data-step="convert2">흔들기</button><button data-step="pour2" title="버튼을 꾹 누른 채 기울이기">옮기기</button><button data-step="clear2" title="버튼 없이 기울이기">비우기</button></div>
+    <div><strong>메인컵</strong><button data-step="tap">툭 치기</button><button data-step="shake">흔들기 +1</button><button data-step="tilt" title="버튼 없이 기울이기">비우기</button></div>
+  </div>
+</section>
+<dialog id="blePanel" aria-labelledby="bleTitle">
+  <article>
+    <div class="bleHead"><b>SOUND CUP　 /　 BLE 3.4.1</b><button type="button" aria-label="닫기" id="bleClose">×</button></div>
+    <h2 id="bleTitle">세 컵을 PC와 연결하세요</h2>
+    <p>Windows의 장치 추가는 건너뛰세요. 컵을 켜고 여기서 <strong>연결</strong>을 누른 뒤 같은 이름을 고르세요. 인터넷 Wi-Fi는 그대로 두세요.</p>
+    <div id="ble0"><i></i><section><b>메인컵</b> <span>SoundCup-Main</span><output>연결 대기</output></section><button type="button">연결</button></div>
+    <div id="ble1"><i></i><section><b>서브컵 1</b> <span>SoundCup-Sub1</span><output>연결 대기</output></section><button type="button">연결</button></div>
+    <div id="ble2"><i></i><section><b>서브컵 2</b> <span>SoundCup-Sub2</span><output>연결 대기</output></section><button type="button">연결</button></div>
+    <p id="bleMessage" role="status"></p>
+    <details id="bleHelp"><summary>컵이 보이지 않거나 연결에 실패했나요?</summary>
+      <ol>
+        <li>이전 전시 탭을 닫으세요. Windows에 등록된 옛 SoundCup 항목이 있으면 해당 컵만 제거하세요. 새로 등록하지 않아도 됩니다.</li>
+        <li>이 ZIP의 전체 폴더를 함께 두고 각 컵에 3.4.1 코드를 올리세요. 시리얼 모니터(115200)에서 BLE INIT에 SC5가 보여야 합니다.</li>
+        <li>이 화면에서 메인컵부터 한 대씩 연결하세요. 실패하면 재부팅 전에 시리얼로 S를 보내 BLE LAST와 화면의 실패 단계를 확인하세요.</li>
+      </ol>
+    </details>
+  </article>
+</dialog>
+<dialog id="sunoDialog" aria-label="Suno 연주곡 설정"><iframe title="Suno 연주곡 설정" src="/suno/"></iframe></dialog>
+<div id="notice" role="alert" hidden></div>
+<script>if(location.protocol==='file:')document.getElementById('connection').textContent='start.bat 또는 start.command로 열어 주세요.'</script>
+<script type="module" src="src/water/stage.js"></script>
+</body></html>

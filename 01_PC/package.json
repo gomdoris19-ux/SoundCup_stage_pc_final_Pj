@@ -1,0 +1,16 @@
+{
+  "name": "soundcup-stage",
+  "private": true,
+  "version": "3.4.1",
+  "description": "소리를 담는 잔 · 서브컵 두 개와 메인컵 한 개",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node tools/stage.mjs",
+    "demo": "node tools/stage.mjs --demo",
+    "test": "node tests/secure.mjs && node tests/ble.mjs && node tests/suno.mjs && node tests/stage.mjs",
+    "test:stage": "node tests/stage.mjs"
+  }
+}
